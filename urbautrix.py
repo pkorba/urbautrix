@@ -17,7 +17,7 @@ class UrbanData:
 
 class UrbautrixBot(Plugin):
     url = "https://api.urbandictionary.com/v0/define"
-    headers = {"User-Agent": "UrbautrixBot/1.1.0"}
+    headers = {"User-Agent": "UrbautrixBot/1.1.1"}
 
     @command.new(name="urban", aliases=["ud"], help="Get a definition from Urban Dictionary")
     @command.argument("query", pass_raw=True, required=True)
