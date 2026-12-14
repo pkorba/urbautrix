@@ -30,12 +30,14 @@ class UrbautrixBot(Plugin):
         data = await self._get_definition(query)
         if not data:
             return
+
         urban_data = await self._parse_definition(data)
         if not urban_data:
             await evt.reply(f"> Failed to find results for **{query}**")
             return
+
         content = await self._prepare_message(urban_data)
-        await evt.reply(content)
+        await evt.reply(content, extra_content={"m.url_previews": []})
 
     async def _get_definition(self, query: str) -> Any:
         params = {
@@ -58,6 +60,7 @@ class UrbautrixBot(Plugin):
     async def _parse_definition(self, data: Any) -> UrbanData | None:
         if not data["list"]:
             return None
+
         return UrbanData(
             url=data["list"][0]["permalink"],
             definition=(
